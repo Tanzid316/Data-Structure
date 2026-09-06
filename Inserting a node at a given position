@@ -1,0 +1,84 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *start = NULL;
+
+
+void insert_at_position(int x, int pos)
+{
+    struct node *newnode, *ptr;
+
+    // Create new node
+    newnode = (struct node*)malloc(sizeof(struct node));
+
+    newnode->data = x;
+
+
+    // Insert at beginning
+    if(pos == 1)
+    {
+        newnode->next = start;
+        start = newnode;
+        return;
+    }
+
+
+    // Move ptr to (pos-1)th node
+    ptr = start;
+
+    for(int i = 1; i < pos-1 && ptr != NULL; i++)
+    {
+        ptr = ptr->next;
+    }
+
+
+    // Invalid position
+    if(ptr == NULL)
+    {
+        cout<<"Invalid position"<<endl;
+        return;
+    }
+
+
+    // Insert node
+    newnode->next = ptr->next;
+    ptr->next = newnode;
+}
+
+
+void display()
+{
+    struct node *ptr = start;
+
+    while(ptr != NULL)
+    {
+        cout<<ptr->data<<" ";
+        ptr = ptr->next;
+    }
+}
+
+
+int main()
+{
+    insert_at_position(10,1);
+    insert_at_position(20,2);
+    insert_at_position(30,3);
+
+    cout<<"Before insertion: ";
+    display();
+
+    cout<<endl;
+
+    insert_at_position(25,3);
+
+    cout<<"After insertion: ";
+    display();
+
+    return 0;
+}
