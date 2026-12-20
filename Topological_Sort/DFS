@@ -1,0 +1,76 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+bool dfs(vector<vector<int>>& graph, int v,
+         vector<bool>& marked, vector<bool>& active,
+         stack<int>& s)
+{
+    marked[v] = true;
+    active[v] = true;
+
+    for (int w : graph[v])
+    {
+        if (active[w])
+        {
+            return false;
+        }
+
+        if (!marked[w])
+        {
+            if (!dfs(graph, w, marked, active, s))
+            {
+                return false;
+            }
+        }
+    }
+
+    active[v] = false;
+    s.push(v);
+
+    return true;
+}
+
+void topologicalSortDFS(vector<vector<int>>& graph)
+{
+    int n = graph.size();
+
+    vector<bool> marked(n, false);
+    vector<bool> active(n, false);
+    stack<int> s;
+
+    for (int v = 0; v < n; v++)
+    {
+        if (!marked[v])
+        {
+            if (!dfs(graph, v, marked, active, s))
+            {
+                cout << "Cycle detected. No topological order." << endl;
+                return;
+            }
+        }
+    }
+
+    while (!s.empty())
+    {
+        cout << s.top() << " ";
+        s.pop();
+    }
+    cout << endl;
+}
+
+int main()
+{
+    vector<vector<int>> graph
+    {
+        {2},     // vertex 0
+        {2,3},   // vertex 1
+        {4},     // vertex 2
+        {4},     // vertex 3
+        {5},     // vertex 4
+        {}       // vertex 5
+    };
+
+    topologicalSortDFS(graph);
+
+    return 0;
+}
