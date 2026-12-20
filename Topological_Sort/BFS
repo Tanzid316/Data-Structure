@@ -16,8 +16,9 @@ void topologicalSortBFS(vector<vector<int>>& graph)
     // Calculate in-degree
     for (int v = 0; v < n; v++)
     {
-        for (int w : graph[v])
+        for (size_t i = 0; i < graph[v].size(); i++)
         {
+            int w = graph[v][i];
             indegree[w]++;
         }
     }
@@ -38,8 +39,9 @@ void topologicalSortBFS(vector<vector<int>>& graph)
 
         order.push_back(v);
 
-        for (int w : graph[v])
+        for (size_t i = 0; i < graph[v].size(); i++)
         {
+            int w = graph[v][i];
             indegree[w]--;
 
             if (indegree[w] == 0)
@@ -56,9 +58,9 @@ void topologicalSortBFS(vector<vector<int>>& graph)
         return;
     }
 
-    for (int v : order)
+    for (size_t i = 0; i < order.size(); i++)
     {
-        cout << v << " ";
+        cout << order[i] << " ";
     }
     cout << endl;
 }
