@@ -3,7 +3,7 @@ https://imgur.com/oRwbC3G
 */
 
 
-
+/*
 #include<bits/stdc++.h>
 using namespace std;
 
@@ -80,3 +80,107 @@ int main()
 
     return 0;
 }
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+#include<bits/stdc++.h>
+using namespace std;
+
+bool dfs(vector<vector<int>>& graph, int v,
+         vector<bool>& marked, vector<bool>& active,
+         stack<int>& s)
+{
+    marked[v] = true;
+    active[v] = true;
+
+    for (size_t i = 0; i < graph[v].size(); i++)
+    {
+        int w = graph[v][i];
+
+        // Cycle detection
+        if (active[w])
+        {
+            return false;
+        }
+
+        if (!marked[w])
+        {
+            if (!dfs(graph, w, marked, active, s))
+            {
+                return false;
+            }
+        }
+    }
+
+    // Push vertex after visiting all neighbors
+    active[v] = false;
+    s.push(v);
+
+    return true;
+}
+
+void topologicalSortDFS(vector<vector<int>>& graph)
+{
+    int n = graph.size();
+
+    vector<bool> marked(n, false);
+    vector<bool> active(n, false);
+    stack<int> s;
+
+    for (int v = 0; v < n; v++)
+    {
+        if (!marked[v])
+        {
+            if (!dfs(graph, v, marked, active, s))
+            {
+                cout << "Cycle detected. No topological order." << endl;
+                return;
+            }
+        }
+    }
+
+    while (!s.empty())
+    {
+        cout << s.top() << " ";
+        s.pop();
+    }
+
+    cout << endl;
+}
+
+int main()
+{
+    int n, m;
+    cin >> n >> m;
+
+    vector<vector<int>> graph(n);
+
+    for (int i = 0; i < m; i++)
+    {
+        int u, v;
+        cin >> u >> v;
+
+        graph[u].push_back(v);
+    }
+
+    topologicalSortDFS(graph);
+
+    return 0;
+}
+*/
