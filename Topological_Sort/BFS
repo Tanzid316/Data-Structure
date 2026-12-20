@@ -1,0 +1,76 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+void topologicalSortBFS(vector<vector<int>>& graph)
+{
+    int n = graph.size();
+    vector<int> indegree(n, 0);
+    queue<int> q;
+    vector<int> order;
+
+    // Calculate in-degree
+    for (int v = 0; v < n; v++)
+    {
+        for (int w : graph[v])
+        {
+            indegree[w]++;
+        }
+    }
+
+    // Insert all zero in-degree vertices
+    for (int v = 0; v < n; v++)
+    {
+        if (indegree[v] == 0)
+        {
+            q.push(v);
+        }
+    }
+
+    while (!q.empty())
+    {
+        int v = q.front();
+        q.pop();
+
+        order.push_back(v);
+
+        for (int w : graph[v])
+        {
+            indegree[w]--;
+
+            if (indegree[w] == 0)
+            {
+                q.push(w);
+            }
+        }
+    }
+
+    // Cycle detection
+    if (order.size() != graph.size())
+    {
+        cout << "Cycle detected. No topological order." << endl;
+        return;
+    }
+
+    for (int v : order)
+    {
+        cout << v << " ";
+    }
+    cout << endl;
+}
+
+int main()
+{
+    vector<vector<int>> graph
+    {
+        {2},     // vertex 0
+        {2,3},   // vertex 1
+        {4},     // vertex 2
+        {4},     // vertex 3
+        {5},     // vertex 4
+        {}       // vertex 5
+    };
+
+    topologicalSortBFS(graph);
+
+    return 0;
+}
