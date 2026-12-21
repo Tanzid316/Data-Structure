@@ -1,0 +1,102 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+void topologicalSortBFS(vector<vector<int>>& graph, int start)
+{
+    int n = graph.size();
+    vector<int> indegree(n, 0);
+    queue<int> q;
+    vector<int> order;
+
+    // Calculate in-degree
+    for (int v = 0; v < n; v++)
+    {
+        for (size_t i = 0; i < graph[v].size(); i++)
+        {
+            int w = graph[v][i];
+            indegree[w]++;
+        }
+    }
+
+    // Check starting vertex
+    if (start < 0 || start >= n || indegree[start] != 0)
+    {
+        cout << "Invalid starting vertex" << endl;
+        return;
+    }
+
+    // Push user selected starting vertex
+    q.push(start);
+
+    // Push remaining zero in-degree vertices
+    for (int v = 0; v < n; v++)
+    {
+        if (indegree[v] == 0 && v != start)
+        {
+            q.push(v);
+        }
+    }
+
+    while (!q.empty())
+    {
+        int v = q.front();
+        q.pop();
+        order.push_back(v);
+
+        for (size_t i = 0; i < graph[v].size(); i++)
+        {
+            int w = graph[v][i];
+            indegree[w]--;
+
+            if (indegree[w] == 0)
+            {
+                q.push(w);
+            }
+        }
+    }
+
+    // Cycle detection
+    if (order.size() != graph.size())
+    {
+        cout << "Cycle detected. No topological order." << endl;
+        return;
+    }
+
+    // Print topological order
+    for (int i = 0; i < n; i++)
+    {
+        cout << order[i] << " ";
+    }
+
+    cout << endl;
+}
+
+int main()
+{
+    int n, m;
+
+    cout << "Vertex : ";
+    cin >> n;
+
+    cout << "Edge : ";
+    cin >> m;
+
+    vector<vector<int>> graph(n);
+
+    for (int i = 0; i < m; i++)
+    {
+        int u, v;
+        cin >> u >> v;
+
+        graph[u].push_back(v);
+    }
+
+    // Input starting vertex
+    int start;
+    cout << "Starting Vertex : ";
+    cin >> start;
+
+    topologicalSortBFS(graph, start);
+
+    return 0;
+}
