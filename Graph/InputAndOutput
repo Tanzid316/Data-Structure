@@ -1,0 +1,39 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+void printGraph(vector<vector<int>>&graph)
+{
+    int i,j;
+    for(i=0; i<graph.size(); i++)
+    {
+        cout<<i<<" -> ";
+        for(j=0; j<graph[i].size(); j++)
+        {
+            cout<<graph[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+
+int main()
+{
+    int vertex,edge;
+    cout<<"Vertex : ";
+    cin>>vertex;
+    cout<<"Edge : ";
+    cin>>edge;
+
+    int i,u,v;
+
+    vector<vector<int>> graph(vertex);
+
+    for(i=0; i<edge; i++)
+    {
+        cin>>u>>v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);
+    }
+
+    printGraph(graph);
+    return 0;
+}
