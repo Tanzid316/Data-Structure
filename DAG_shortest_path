@@ -1,0 +1,95 @@
+//DAG Shortest Path
+//....................................................
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<bool> marked(100, false);
+list<int> L;
+
+void DFS(vector<pair<int,int>> G[], int v)
+{
+    marked[v] = true;
+
+    for (auto w : G[v])
+    {
+        if (!marked[w.first])
+        {
+            DFS(G, w.first);
+        }
+    }
+
+    L.push_front(v);
+}
+
+void TopologicalSort(vector<pair<int,int>> G[], int n)
+{
+    for (int i = 1; i <= n; i++)
+    {
+        if (!marked[i])
+        {
+            DFS(G, i);
+        }
+    }
+}
+
+void DAGShortestPath(vector<pair<int,int>> G[], int n, int start)
+{
+    TopologicalSort(G, n);
+
+    vector<int> dist(n + 1, INT_MAX);
+    dist[start] = 0;
+
+    for (int u : L)
+    {
+        for (auto w : G[u])
+        {
+            int v = w.first;
+            int cost = w.second;
+
+            if (dist[u] != INT_MAX && dist[v] > dist[u] + cost)
+            {
+                dist[v] = dist[u] + cost;
+            }
+        }
+    }
+
+    cout << "Shortest Distances: " << endl;
+
+    for (int i = 1; i <= n; i++)
+    {
+        if (dist[i] == INT_MAX)
+            cout << i << " : INF" << endl;
+        else
+            cout << i << " : " << dist[i] << endl;
+    }
+}
+
+int main()
+{
+    int n, e, start;
+
+    cout << "Enter graph size: ";
+    cin >> n;
+
+    cout << "Enter edge count: ";
+    cin >> e;
+
+    vector<pair<int,int>> g[n + 1];
+
+    cout << "Enter directed weighted edges: " << endl;
+
+    for (int i = 0; i < e; i++)
+    {
+        int nodeA, nodeB, weight;
+        cin >> nodeA >> nodeB >> weight;
+
+        g[nodeA].push_back({nodeB, weight});
+    }
+
+    cout << "Enter start node: ";
+    cin >> start;
+
+    DAGShortestPath(g, n, start);
+
+    return 0;
+}
