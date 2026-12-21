@@ -1,0 +1,85 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+void DAG(vector<vector<pair<int,int>>>& graph,
+         vector<int> indegree, int start)
+{
+    int n = graph.size();
+    vector<long long> dist(n, LLONG_MAX);
+    queue<int> q;
+    int processed = 0;
+
+    dist[start] = 0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (indegree[i] == 0)
+            q.push(i);
+    }
+
+    while (!q.empty())
+    {
+        int v = q.front();
+        q.pop();
+        processed++;
+
+        for (size_t i = 0; i < graph[v].size(); i++)
+        {
+            int w = graph[v][i].first;
+            int weight = graph[v][i].second;
+
+            // Relaxation
+            if (dist[v] != LLONG_MAX)
+            {
+                dist[w] = min(dist[w], dist[v] + weight);
+            }
+
+            indegree[w]--;
+
+            if (indegree[w] == 0)
+                q.push(w);
+        }
+    }
+
+    // Cycle detection
+    if (processed != n)
+    {
+        cout << "Cycle detected" << endl;
+        return;
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        if (dist[i] == LLONG_MAX)
+            cout << "INF ";
+        else
+            cout << dist[i] << " ";
+    }
+
+    cout << endl;
+}
+
+int main()
+{
+    int vertex, edge;
+    cin >> vertex >> edge;
+
+    vector<vector<pair<int,int>>> graph(vertex);
+    vector<int> indegree(vertex, 0);
+
+    for (int i = 0; i < edge; i++)
+    {
+        int u, v, weight;
+        cin >> u >> v >> weight;
+
+        graph[u].push_back({v, weight});
+        indegree[v]++;
+    }
+
+    int start;
+    cin >> start;
+
+    DAG(graph, indegree, start);
+
+    return 0;
+}
