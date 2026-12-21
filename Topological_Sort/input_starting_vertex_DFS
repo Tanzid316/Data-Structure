@@ -1,0 +1,117 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+bool dfs(vector<vector<int>>& graph, int v,
+         vector<bool>& marked, vector<bool>& active,
+         stack<int>& s)
+{
+    marked[v] = true;
+    active[v] = true;
+
+    for (size_t i = 0; i < graph[v].size(); i++)
+    {
+        int w = graph[v][i];
+
+        // Cycle detection
+        if (active[w])
+        {
+            return false;
+        }
+
+        if (!marked[w])
+        {
+            if (!dfs(graph, w, marked, active, s))
+            {
+                return false;
+            }
+        }
+    }
+
+    active[v] = false;
+    s.push(v);
+
+    return true;
+}
+
+void topologicalSortDFS(vector<vector<int>>& graph, int start)
+{
+    int n = graph.size();
+
+    vector<bool> marked(n, false);
+    vector<bool> active(n, false);
+    stack<int> s;
+
+    // Start DFS from user selected vertex
+    if (!dfs(graph, start, marked, active, s))
+    {
+        cout << "Cycle detected. No topological order." << endl;
+        return;
+    }
+
+    // Visit remaining unvisited vertices
+    for (int v = 0; v < n; v++)
+    {
+        if (!marked[v])
+        {
+            if (!dfs(graph, v, marked, active, s))
+            {
+                cout << "Cycle detected. No topological order." << endl;
+                return;
+            }
+        }
+    }
+
+    // Print starting vertex first
+    cout << start << " ";
+
+    while (!s.empty())
+    {
+        if (s.top() != start)
+        {
+            cout << s.top() << " ";
+        }
+
+        s.pop();
+    }
+
+    cout << endl;
+}
+
+int main()
+{
+    int n, m;
+
+    cout << "Vertex : ";
+    cin >> n;
+
+    cout << "Edge : ";
+    cin >> m;
+
+    vector<vector<int>> graph(n);
+    vector<int> indegree(n, 0);
+
+    for (int i = 0; i < m; i++)
+    {
+        int u, v;
+        cin >> u >> v;
+
+        graph[u].push_back(v);
+        indegree[v]++;
+    }
+
+    // Input starting vertex
+    int start;
+    cout << "Starting Vertex : ";
+    cin >> start;
+
+    // Check starting vertex
+    if (start < 0 || start >= n || indegree[start] != 0)
+    {
+        cout << "Invalid starting vertex" << endl;
+        return 0;
+    }
+
+    topologicalSortDFS(graph, start);
+
+    return 0;
+}
